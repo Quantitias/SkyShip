@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SkyShift ฟ้าเวร</title>
+<meta name="description" content="ตารางเวรเช้า บ่าย ดึก พร้อมแถบเวลานอน สรุปเวร วันหยุดไทย และเพิ่มลงปฏิทินมือถือ">
+<meta name="theme-color" content="#7a56d0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ฟ้าเวร">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sky">
+  <div class="top">
+    <div class="brand">SkyShift<small id="tagline">ฟ้าเวร · ตารางเวรของฉัน</small></div>
+    <span class="sync" id="sync" hidden></span>
+    <button class="tb chip" id="profBtn" aria-label="Profile"><span class="av" id="profAv">?</span><span id="profName"></span></button>
+    <button class="tb" id="langBtn">EN</button>
+    <button class="tb" id="themeBtn" aria-label="Theme">◐</button>
+    <button class="tb" id="setBtn" aria-label="Settings">⚙</button>
+  </div>
+  <div class="next" id="next" aria-live="polite"></div>
+</header>
+
+<main>
+  <div class="demo" id="demo" hidden></div>
+  <section class="card" aria-labelledby="mTitle">
+    <div class="mhead">
+      <button class="nav" id="prev" aria-label="Previous month">‹</button>
+      <h2 id="mTitle"></h2>
+      <button class="today" id="todayBtn"></button>
+      <button class="nav" id="nextM" aria-label="Next month">›</button>
+    </div>
+    <div class="wk" id="wk"></div>
+    <div class="days" id="days"></div>
+    <div class="brush" id="brush" role="toolbar"></div>
+    <p class="mute hint" id="hint"></p>
+    <div class="tools">
+      <button class="pri" id="exportBtn"></button>
+      <button id="scanBtn" hidden></button>
+      <button id="undoBtn"></button>
+    </div>
+  </section>
+
+  <aside>
+    <section class="card" id="dayPanel"></section>
+    <section class="card">
+      <h2 id="weekTitle"></h2>
+      <p class="mute" id="weekSub"></p>
+      <div id="week"></div>
+      <div class="leg" id="legend"></div>
+    </section>
+    <section class="card" id="summary"></section>
+  </aside>
+</main>
+
+<div id="ovl"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="holidays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
